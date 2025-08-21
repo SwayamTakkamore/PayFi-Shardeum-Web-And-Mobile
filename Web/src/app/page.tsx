@@ -133,7 +133,7 @@ export default function Home() {
                   </h3>
                   <div className="grid grid-cols-3 gap-4 text-center">
                     <div className="border-r border-white/20">
-                      <div className="text-2xl font-bold text-cyan-400">8083</div>
+                      <div className="text-2xl font-bold text-cyan-400">8080</div>
                       <div className="text-xs text-gray-400 uppercase tracking-wider">Chain ID</div>
                     </div>
                     <div className="border-r border-white/20">
@@ -211,7 +211,7 @@ export default function Home() {
                         </div>
                         <div className="flex items-center space-x-2">
                           <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
-                          <span>Testnet Active</span>
+                          <span>Unstablenet Active</span>
                         </div>
                       </div>
                     </div>

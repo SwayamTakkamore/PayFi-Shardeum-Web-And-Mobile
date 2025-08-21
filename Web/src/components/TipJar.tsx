@@ -265,7 +265,7 @@ export default function TipJar({ account }: TipJarProps) {
                   {txHash.slice(0, 10)}...{txHash.slice(-8)}
                 </p>
                 <a
-                  href={`https://explorer-testnet.shardeum.org/transaction/${txHash}`}
+                  href={`https://explorer-unstable.shardeum.org/transaction/${txHash}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center space-x-1 text-cyan-400 hover:text-cyan-300 text-sm mt-2 hover:underline transition-colors"

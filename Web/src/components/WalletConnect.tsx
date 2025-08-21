@@ -19,17 +19,17 @@ export default function WalletConnect({ account, setAccount }: WalletConnectProp
   const [currentNetwork, setCurrentNetwork] = useState('')
 
   const SHARDEUM_NETWORK = {
-    chainId: '0x1F93', // 8083 in hex - Testnet (Correct Chain ID)
-    chainName: 'Shardeum Testnet',
+    chainId: '0x1F90', // 8080 in hex - Unstablenet
+    chainName: 'Shardeum Unstablenet',
     rpcUrls: [
-      'https://api-testnet.shardeum.org/'
+      'https://api-unstable.shardeum.org/'
     ],
     nativeCurrency: {
       name: 'Shardeum',
       symbol: 'SHM',
       decimals: 18,
     },
-    blockExplorerUrls: ['https://explorer-testnet.shardeum.org/'],
+    blockExplorerUrls: ['https://explorer-unstable.shardeum.org/'],
   }
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function WalletConnect({ account, setAccount }: WalletConnectProp
             // Check current network
             const chainId = await window.ethereum.request({ method: 'eth_chainId' })
             if (chainId === SHARDEUM_NETWORK.chainId) {
-              setCurrentNetwork('Shardeum Testnet ✅')
+              setCurrentNetwork('Shardeum Unstablenet ✅')
             } else {
               setCurrentNetwork(`Wrong Network (${chainId}) ❌`)
             }
@@ -72,7 +72,7 @@ export default function WalletConnect({ account, setAccount }: WalletConnectProp
   const switchToShardeum = async () => {
     setIsSwitching(true)
     try {
-      console.log('Attempting to switch to Shardeum Testnet...')
+      console.log('Attempting to switch to Shardeum Unstablenet...')
       
       // First try to switch to existing network
       await window.ethereum.request({
@@ -80,9 +80,9 @@ export default function WalletConnect({ account, setAccount }: WalletConnectProp
         params: [{ chainId: SHARDEUM_NETWORK.chainId }],
       })
       
-      console.log('Successfully switched to Shardeum Testnet')
-      setCurrentNetwork('Shardeum Testnet ✅')
-      alert('Successfully switched to Shardeum Testnet!')
+      console.log('Successfully switched to Shardeum Unstablenet')
+      setCurrentNetwork('Shardeum Unstablenet ✅')
+      alert('Successfully switched to Shardeum Unstablenet!')
       return true
       
     } catch (switchError: any) {
@@ -93,10 +93,10 @@ export default function WalletConnect({ account, setAccount }: WalletConnectProp
         try {
           const added = await addShardeumNetwork()
           if (added) {
-            alert('Shardeum Testnet added successfully!')
+            alert('Shardeum Unstablenet added successfully!')
             return true
           } else {
-            alert('Failed to add Shardeum Testnet. Please add manually.')
+            alert('Failed to add Shardeum Unstablenet. Please add manually.')
             return false
           }
         } catch (addError) {
@@ -136,7 +136,7 @@ export default function WalletConnect({ account, setAccount }: WalletConnectProp
       if (chainId !== SHARDEUM_NETWORK.chainId) {
         const switched = await switchToShardeum()
         if (!switched) {
-          alert('Please switch to Shardeum Testnet to use this DApp')
+          alert('Please switch to Shardeum Unstablenet to use this DApp')
           setIsConnecting(false)
           return
         }
@@ -173,7 +173,7 @@ export default function WalletConnect({ account, setAccount }: WalletConnectProp
       if (chainId !== SHARDEUM_NETWORK.chainId) {
         const switched = await switchToShardeum()
         if (!switched) {
-          alert('Please switch to Shardeum Testnet to use this DApp')
+          alert('Please switch to Shardeum Unstablenet to use this DApp')
           setIsConnecting(false)
           return
         }
@@ -279,7 +279,7 @@ export default function WalletConnect({ account, setAccount }: WalletConnectProp
       <div>
         <h3 className="text-2xl font-bold text-white mb-2">Connect Your Wallet</h3>
         <p className="text-gray-400 mb-6 max-w-md mx-auto">
-          Connect your MetaMask wallet to access the decentralized finance ecosystem on Shardeum Testnet.
+          Connect your MetaMask wallet to access the decentralized finance ecosystem on Shardeum Unstablenet.
         </p>
       </div>
       
@@ -323,11 +323,11 @@ export default function WalletConnect({ account, setAccount }: WalletConnectProp
         <div className="flex items-center justify-center space-x-4 pt-2">
           <div className="flex items-center space-x-1">
             <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse"></div>
-            <span>Shardeum Testnet</span>
+            <span>Shardeum Unstablenet</span>
           </div>
           <div className="flex items-center space-x-1">
             <div className="w-1.5 h-1.5 bg-purple-400 rounded-full animate-pulse"></div>
-            <span>Chain ID: 8083</span>
+            <span>Chain ID: 8080</span>
           </div>
         </div>
       </div>

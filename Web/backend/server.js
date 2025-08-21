@@ -10,8 +10,8 @@ const PORT = process.env.PORT || 3002;
 app.use(cors());
 app.use(express.json());
 
-// Shardeum Testnet (Main Testnet) configuration
-const SHARDEUM_RPC = 'https://api-testnet.shardeum.org/';
+// Shardeum Unstablenet configuration
+const SHARDEUM_RPC = 'https://api-unstable.shardeum.org/';
 const provider = new ethers.JsonRpcProvider(SHARDEUM_RPC);
 
 // Smart contract configuration (will be updated after deployment)
@@ -104,7 +104,7 @@ app.get('/health', (req, res) => {
 app.get('/api', (req, res) => {
   res.json({
     title: 'PayFi Tip Jar API',
-    description: 'Verification API for tip transactions on Shardeum Testnet',
+    description: 'Verification API for tip transactions on Shardeum Unstablenet',
     version: '1.0.0',
     endpoints: {
       '/api/verify/:address': {
@@ -267,7 +267,7 @@ app.get('/api/network', async (req, res) => {
     
     res.json({
       chainId: Number(network.chainId),
-      chainName: 'Shardeum Testnet',
+      chainName: 'Shardeum Unstablenet',
       blockNumber: blockNumber,
       rpcUrl: SHARDEUM_RPC,
       contractAddress: CONTRACT_ADDRESS || 'Not deployed'

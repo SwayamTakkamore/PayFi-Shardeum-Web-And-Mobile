@@ -5,9 +5,9 @@ const config: HardhatUserConfig = {
   solidity: "0.8.19",
   networks: {
     shardeum: {
-      url: "https://api-testnet.shardeum.org/",
+      url: "https://api-unstable.shardeum.org/",
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
-      chainId: 8083,
+      chainId: 8080,
       type: "http" as const,
     },
   },
