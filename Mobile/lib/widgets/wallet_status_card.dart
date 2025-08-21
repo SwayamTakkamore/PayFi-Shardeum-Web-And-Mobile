@@ -179,7 +179,7 @@ class WalletStatusCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Text(
                       wallet.isOnShardeumNetwork
-                          ? 'Connected to Shardeum Testnet'
+                          ? 'Connected to Shardeum Unstablenet'
                           : 'Wrong network detected',
                       style: TextStyle(
                         color: wallet.isOnShardeumNetwork 

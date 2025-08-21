@@ -81,7 +81,7 @@ class _WalletSetupScreenState extends State<WalletSetupScreen> {
 
           // Subtitle
           Text(
-            'Send and receive SHM tips on Shardeum Testnet with ease',
+            'Send and receive SHM tips on Shardeum Unstablenet with ease',
             style: AppTextStyles.body1.copyWith(
               color: AppColors.textSecondary,
             ),
@@ -159,7 +159,7 @@ class _WalletSetupScreenState extends State<WalletSetupScreen> {
                       'Generate a new wallet or import an existing one using a private key or a 12 / 15 / 18 / 21 / 24 word mnemonic phrase.',
                       style: AppTextStyles.body1.copyWith(color: AppColors.textSecondary),
                     ),
-                    const SizedBox(height: AppSpacing.xl),
+                    const SizedBox(height: AppSpacing.lg),
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(AppSpacing.md),
@@ -173,7 +173,10 @@ class _WalletSetupScreenState extends State<WalletSetupScreen> {
                         style: AppTextStyles.body2.copyWith(color: AppColors.textPrimary),
                       ),
                     ),
-                    const Spacer(),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 300,
+                    ),
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
@@ -251,7 +254,6 @@ class _WalletSetupScreenState extends State<WalletSetupScreen> {
 
   Widget _buildImportWalletPage() {
     final TextEditingController privateKeyController = TextEditingController();
-    final TextEditingController mnemonicController = TextEditingController();
     bool usePrivateKey = true;
 
     return Padding(
@@ -276,10 +278,12 @@ class _WalletSetupScreenState extends State<WalletSetupScreen> {
                   const Text('Import Wallet', style: AppTextStyles.headline2),
                   const SizedBox(height: AppSpacing.md),
                   Text(
-                    'Import using a private key or a BIP39 mnemonic (12 / 15 / 18 / 21 / 24 words).',
+                    'Import your existing wallet using a private key or mnemonic phrase.',
                     style: AppTextStyles.body1.copyWith(color: AppColors.textSecondary),
                   ),
                   const SizedBox(height: AppSpacing.xl),
+
+                  // Toggle buttons
                   Row(
                     children: [
                       Expanded(
@@ -299,7 +303,16 @@ class _WalletSetupScreenState extends State<WalletSetupScreen> {
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(
                         child: OutlinedButton(
-                          onPressed: () => setState(() => usePrivateKey = false),
+                          onPressed: () {
+                            // Show "Coming Soon" message
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Mnemonic import coming soon!'),
+                                duration: Duration(seconds: 3),
+                                backgroundColor: AppColors.warning,
+                              ),
+                            );
+                          },
                           style: OutlinedButton.styleFrom(
                             backgroundColor: !usePrivateKey ? AppColors.primary.withOpacity(0.1) : null,
                           ),
@@ -314,6 +327,8 @@ class _WalletSetupScreenState extends State<WalletSetupScreen> {
                     ],
                   ),
                   const SizedBox(height: AppSpacing.lg),
+
+                  // Show only private key input (mnemonic is coming soon)
                   if (usePrivateKey) ...[
                     const Text('Private Key', style: AppTextStyles.body1),
                     const SizedBox(height: AppSpacing.sm),
@@ -324,44 +339,24 @@ class _WalletSetupScreenState extends State<WalletSetupScreen> {
                       ),
                       obscureText: true,
                     ),
-                  ] else ...[
-                    const Text('Mnemonic Phrase', style: AppTextStyles.body1),
-                    const SizedBox(height: AppSpacing.sm),
-                    TextField(
-                      controller: mnemonicController,
-                      decoration: const InputDecoration(
-                        hintText: 'Enter 12 / 15 / 18 / 21 / 24 words',
-                      ),
-                      maxLines: 3,
-                    ),
                   ],
+
                   const Spacer(),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: walletProvider.isLoading
+                      onPressed: (walletProvider.isLoading || !usePrivateKey)
                           ? null
                           : () async {
                               try {
-                                if (usePrivateKey) {
-                                  final pk = privateKeyController.text.trim();
-                                  if (pk.isEmpty) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(content: Text('Enter private key'), backgroundColor: AppColors.error),
-                                    );
-                                    return;
-                                  }
-                                  await walletProvider.importFromPrivateKey(pk);
-                                } else {
-                                  final phrase = mnemonicController.text.trim();
-                                  if (phrase.isEmpty) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(content: Text('Enter mnemonic phrase'), backgroundColor: AppColors.error),
-                                    );
-                                    return;
-                                  }
-                                  await walletProvider.importFromMnemonic(phrase);
+                                final pk = privateKeyController.text.trim();
+                                if (pk.isEmpty) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text('Enter private key'), backgroundColor: AppColors.error),
+                                  );
+                                  return;
                                 }
+                                await walletProvider.importFromPrivateKey(pk);
                                 if (walletProvider.hasWallet && mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
@@ -388,7 +383,7 @@ class _WalletSetupScreenState extends State<WalletSetupScreen> {
                                 valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                               ),
                             )
-                          : const Text('Import Wallet'),
+                          : Text(usePrivateKey ? 'Import Wallet' : 'Coming Soon'),
                     ),
                   ),
                   if (walletProvider.error != null) ...[

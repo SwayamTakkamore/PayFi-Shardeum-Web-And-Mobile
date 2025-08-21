@@ -34,7 +34,7 @@ class WalletService {
   }
 
   // Import wallet from private key
-  Future<String> importFromPrivateKey(String privateKeyHex) async {
+  Future<Map<String, String>> importFromPrivateKey(String privateKeyHex) async {
     try {
       // Clean the private key (remove 0x prefix if present)
       String cleanPrivateKey = privateKeyHex.startsWith('0x')
@@ -44,7 +44,10 @@ class WalletService {
       final privateKey = EthPrivateKey.fromHex(cleanPrivateKey);
       final address = privateKey.address;
 
-      return address.hex;
+      return {
+        'address': address.hex,
+        'privateKey': cleanPrivateKey,
+      };
     } catch (e) {
       throw Exception('Invalid private key: $e');
     }

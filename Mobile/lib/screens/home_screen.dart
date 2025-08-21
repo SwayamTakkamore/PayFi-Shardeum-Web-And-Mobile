@@ -115,7 +115,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'Connected to Shardeum Testnet',
+                          'Connected to Shardeum Unstablenet',
                           style: AppTextStyles.body2.copyWith(
                             color: AppColors.shardeumGreen,
                             fontWeight: FontWeight.w500,

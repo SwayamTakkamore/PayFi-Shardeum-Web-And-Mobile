@@ -69,8 +69,8 @@ class WalletConnectService {
         address: address,
         balance: '0.0',
         isConnected: true,
-        networkName: 'Shardeum Testnet',
-        chainId: 8082,
+        networkName: 'Shardeum Unstablenet',
+        chainId: 8080,
         connectionType: WalletConnectionType.walletConnect,
       );
     } catch (e) {

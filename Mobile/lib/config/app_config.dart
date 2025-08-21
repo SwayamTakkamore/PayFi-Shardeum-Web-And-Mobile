@@ -70,3 +70,37 @@ class ConfigManager {
 
   static AppConfig get config => _config;
 }
+
+class ShardeumUnstablenetConfig {
+  // Network Configuration
+  static const String appName = 'TipJar';
+  static const String appVersion = '1.0.0';
+
+  // Shardeum Unstablenet Configuration
+  static const String networkName = 'Shardeum Unstablenet';
+  static const String rpcUrl = 'https://api-unstable.shardeum.org';
+  static const int chainId = 8080;
+  static const String explorerBaseUrl = 'https://explorer-unstable.shardeum.org/';
+
+  // Contract Configuration (update after deployment)
+  static const String tipJarContractAddress = '0x...'; // Update with deployed contract address
+
+  // App Settings
+  static const bool enableDebugMode = true;
+  static const Duration transactionTimeout = Duration(minutes: 2);
+  static const int maxRetryAttempts = 3;
+
+  // UI Configuration
+  static const double defaultTipAmount = 0.001; // 0.001 SHM
+  static const List<double> quickTipAmounts = [0.001, 0.01, 0.1, 1.0];
+
+  // Helper methods
+  static String getTransactionUrl(String txHash) {
+    return '$explorerBaseUrl/tx/$txHash';
+  }
+
+  static String getAddressUrl(String address) {
+    return '$explorerBaseUrl/address/$address';
+  }
+}
+

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../providers/wallet_provider.dart';
 import '../utils/theme.dart';
 import '../utils/helpers.dart';
+import '../models/wallet.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -86,24 +88,17 @@ class SettingsScreen extends StatelessWidget {
                 [
                   _buildInfoTile(
                     'RPC URL',
-                    'api-testnet.shardeum.org',
+                    'api-unstable.shardeum.org',
                   ),
                   _buildInfoTile(
                     'Chain ID',
-                    '8083',
+                    '8080',
                   ),
                   _buildActionTile(
                     'Block Explorer',
-                    'View on Shardeum Explorer',
+                    'View on Shardeum Unstablenet Explorer',
                     Icons.open_in_browser,
-                    onTap: () {
-                      // TODO: Open block explorer
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Opening block explorer...'),
-                        ),
-                      );
-                    },
+                    onTap: () => _openBlockExplorer(context),
                   ),
                 ],
               ),
@@ -220,6 +215,58 @@ class SettingsScreen extends StatelessWidget {
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
     );
+  }
+
+  void _openBlockExplorer(BuildContext context) async {
+    try {
+      final String explorerUrl = ShardeumNetwork.explorerUrl;
+      final Uri uri = Uri.parse(explorerUrl);
+
+      // Try to launch the URL
+      final bool launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
+
+      if (!launched) {
+        // Fallback: try with different launch mode
+        final bool fallbackLaunched = await launchUrl(
+          uri,
+          mode: LaunchMode.platformDefault,
+        );
+
+        if (!fallbackLaunched && context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Could not open block explorer. Please check if you have a browser installed.'),
+              backgroundColor: AppColors.error,
+              duration: Duration(seconds: 3),
+            ),
+          );
+        }
+      } else {
+        // Success feedback
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Opening Shardeum Unstablenet Explorer...'),
+              backgroundColor: AppColors.success,
+              duration: Duration(seconds: 2),
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error opening explorer: Please try again'),
+            backgroundColor: AppColors.error,
+            duration: const Duration(seconds: 3),
+          ),
+        );
+      }
+    }
   }
 
   void _showBackupDialog(BuildContext context, WalletProvider walletProvider) async {

@@ -1,13 +1,13 @@
 class ShardeumNetwork {
-  static const String name = 'Shardeum Testnet';
-  static const String rpcUrl = 'https://api-testnet.shardeum.org/';
-  static const int chainId = 8083;
+  static const String name = 'Shardeum Unstablenet';
+  static const String rpcUrl = 'https://api-unstable.shardeum.org';
+  static const int chainId = 8080;
   static const String symbol = 'SHM';
-  static const String explorerUrl = 'https://explorer-testnet.shardeum.org/';
+  static const String explorerUrl = 'https://explorer-unstable.shardeum.org/';
   static const String faucetUrl = 'https://discord.gg/shardeum';
 
   static const Map<String, dynamic> networkConfig = {
-    'chainId': '0x1F93', // 8083 in hex
+    'chainId': '0x1F90', // 8080 in hex
     'chainName': name,
     'rpcUrls': [rpcUrl],
     'nativeCurrency': {
